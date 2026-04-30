@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mau Kah Kamu Menjadi Milikku?</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffd6e7, #ffffff);
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 100px;
+        color: #ff4d88;
+        font-size: 28px;
+    }
+
+    .stiker {
+        font-size: 50px;
+        animation: lompat 1s infinite alternate;
+    }
+
+    @keyframes lompat {
+        from { transform: translateY(0); }
+        to { transform: translateY(-15px); }
+    }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #mau {
+        background-color: #ff80aa;
+        color: white;
+    }
+
+    #tidak {
+        background-color: #ffb3cc;
+        color: white;
+        position: absolute;
+    }
+
+    #pesan {
+        margin-top: 40px;
+        font-size: 20px;
+        color: #ff4d88;
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="stiker">💖🐻🌸</div>
+
+<h1>Mau kah kamu menjadi milikku? 💕</h1>
+
+<div class="container">
+    <button id="mau">Mau 💗</button>
+    <button id="tidak">Tidak 😝</button>
+</div>
+
+<div id="pesan">Yeayyy! 💞 Aku senang banget kamu mau! Kita bakal jadi pasangan yang lucu dan bahagia! 🌸💖🐻</div>
+
+<script>
+    const tombolMau = document.getElementById("mau");
+    const tombolTidak = document.getElementById("tidak");
+    const pesan = document.getElementById("pesan");
+
+    // Jika klik "Mau"
+    tombolMau.addEventListener("click", function() {
+        pesan.style.display = "block";
+    });
+
+    // Jika klik "Tidak" (tombol kabur)
+    tombolTidak.addEventListener("mouseover", function() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+
+        tombolTidak.style.left = x + "px";
+        tombolTidak.style.top = y + "px";
+    });
+</script>
+
+</body>
+</html>
